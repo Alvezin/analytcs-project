@@ -1,0 +1,53 @@
+colors:
+  accent: "#E07A2B"
+  status:
+    on-time: { color: "#15803D", background: "#DCFCE7" }
+    delayed: { color: "#B45309", background: "#FEF3C7" }
+    in-transit: { color: "#0369A1", background: "#E0F2FE" }
+    critical: { color: "#BA1A1A", background: "#FFDAD6" }
+    cancelled: { color: "#43474E", background: "#E9E7EB" }
+    delivered: { color: "#0F5C4D", background: "#D1FAE5" }
+  chart:
+    series-1: "#022448"
+    series-2: "#2B6CB0"
+    series-3: "#6B46C1"
+    series-4: "#0D9488"
+    series-5: "#475569"
+    series-6: "#9A3412"
+    series-muted: "#94A3B8"
+  light:
+    primary: "#022448"
+    on-primary: "#FFFFFF"
+    primary-container: "#1E3A5F"
+    on-primary-container: "#8AA4CF"
+    secondary: "#974900"
+    on-secondary: "#FFFFFF"
+    background: "#F4F6F9"
+    surface: "#F4F6F9"
+    surface-container-lowest: "#FFFFFF"
+    surface-container: "#EEEDF1"
+    surface-container-highest: "#E3E2E6"
+    on-surface: "#1A1C1E"
+    on-surface-variant: "#43474E"
+    outline: "#6E7179"
+    outline-variant: "#C4C6CF"
+    focus: "#022448"
+    error: "#BA1A1A"
+  dark:
+    primary: "#ADC8F5"
+    on-primary: "#133155"
+    primary-container: "#1E3A5F"
+    on-primary-container: "#8AA4CF"
+    secondary: "#FFB688"
+    on-secondary: "#512400"
+    background: "#121316"
+    surface: "#121316"
+    surface-container-lowest: "#0D0E11"
+    surface-container: "#1E2022"
+    surface-container-highest: "#343538"
+    on-surface: "#E3E2E6"
+    on-surface-variant: "#C4C6CF"
+    outline: "#8E9199"
+    outline-variant: "#43474E"
+    focus: "#ADC8F5"
+    error: "#FFB4AB"

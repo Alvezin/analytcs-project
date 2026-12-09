@@ -1,0 +1,13 @@
+typography:
+  display-lg: { family: "Space Grotesk", size: "40px", weight: 700, lineHeight: "46px", letterSpacing: "-0.75px" }
+  headline-lg: { family: "Space Grotesk", size: "28px", weight: 600, lineHeight: "34px", letterSpacing: "-0.4px" }
+  headline-md: { family: "Space Grotesk", size: "22px", weight: 600, lineHeight: "28px", letterSpacing: "-0.2px" }
+  headline-sm: { family: "Space Grotesk", size: "18px", weight: 600, lineHeight: "24px", letterSpacing: "0" }
+  title-md: { family: Geist, size: "16px", weight: 600, lineHeight: "22px", letterSpacing: "0" }
+  body-lg: { family: Geist, size: "16px", weight: 400, lineHeight: "24px", letterSpacing: "0" }
+  body-md: { family: Geist, size: "14px", weight: 400, lineHeight: "20px", letterSpacing: "0" }
+  body-sm: { family: Geist, size: "12px", weight: 400, lineHeight: "18px", letterSpacing: "0.1px" }
+  label-md: { family: Geist, size: "12px", weight: 500, lineHeight: "16px", letterSpacing: "0.2px" }
+  mono-lg: { family: "Geist Mono", size: "28px", weight: 600, lineHeight: "34px", letterSpacing: "-0.5px" }
+  mono-md: { family: "Geist Mono", size: "14px", weight: 500, lineHeight: "20px", letterSpacing: "0" }
+  mono-sm: { family: "Geist Mono", size: "12px", weight: 500, lineHeight: "16px", letterSpacing: "0" }

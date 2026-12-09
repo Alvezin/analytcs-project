@@ -1,0 +1,24 @@
+{
+  "name": "supply-chain-analytics",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Telemetry and analytics platform for logistics operations and global supply chain data.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "test:watch": "npm run test:watch --workspaces --if-present",
+    "dev:frontend": "npm run dev --workspace @supply-chain/frontend",
+    "dev:backend": "npm run dev --workspace @supply-chain/backend",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

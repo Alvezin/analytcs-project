@@ -1,0 +1,5 @@
+motion:
+  state-change: { duration: "100ms", timingFunction: ease-out }
+  surface-enter: { duration: "220ms", timingFunction: "cubic-bezier(0.2, 0, 0, 1)" }
+  surface-exit: { duration: "140ms", timingFunction: "cubic-bezier(0.3, 0, 1, 1)" }
+  reduced-motion: "disable non-essential transitions and chart entrance animations"

@@ -1,0 +1,26 @@
+{
+  "mappings": {
+    "dynamic": "strict",
+    "properties": {
+      "shipment_id": { "type": "keyword" },
+      "carrier": {
+        "type": "text",
+        "fields": { "keyword": { "type": "keyword" } }
+      },
+      "modal": { "type": "keyword" },
+      "status": { "type": "keyword" },
+      "origin_country": { "type": "keyword" },
+      "destination_country": { "type": "keyword" },
+      "cargo_category": { "type": "keyword" },
+      "weight_kg": { "type": "double" },
+      "freight_cost_usd": { "type": "double" },
+      "estimated_days": { "type": "integer" },
+      "actual_days": { "type": "integer" },
+      "created_at": { "type": "date" },
+      "origin_lat": { "type": "double" },
+      "origin_lng": { "type": "double" },
+      "destination_lat": { "type": "double" },
+      "destination_lng": { "type": "double" }
+    }
+  }
+}
