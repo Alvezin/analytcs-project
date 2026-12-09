@@ -1,0 +1,8 @@
+{
+  "on-time": "On time",
+  "delayed": "Predicted delay",
+  "in-transit": "In transit",
+  "critical": "Critical disruption",
+  "cancelled": "Cancelled",
+  "delivered": "Delivered"
+}

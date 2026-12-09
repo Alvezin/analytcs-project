@@ -1,0 +1,8 @@
+{
+  "on-time": "No prazo",
+  "delayed": "Atraso previsto",
+  "in-transit": "Em trânsito",
+  "critical": "Ruptura crítica",
+  "cancelled": "Cancelada",
+  "delivered": "Entregue"
+}

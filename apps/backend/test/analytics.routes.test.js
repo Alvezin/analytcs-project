@@ -41,7 +41,6 @@ describe("analytics routes", () => {
     const response = await app.inject({
       method: "POST",
       url: "/api/analytics/query",
-      headers: { authorization: "Bearer local-development-token" },
       payload: {
         type: "grouped",
         metrics: [
@@ -72,7 +71,6 @@ describe("analytics routes", () => {
     const response = await app.inject({
       method: "POST",
       url: "/api/analytics/query",
-      headers: { authorization: "Bearer local-development-token" },
       payload: {
         type: "grouped",
         metrics: [{ field: "unknown", operation: "sum", alias: "total" }],
@@ -98,7 +96,6 @@ describe("analytics routes", () => {
     const response = await app.inject({
       method: "POST",
       url: "/api/analytics/query",
-      headers: { authorization: "Bearer local-development-token" },
       payload: {
         type: "kpis",
         metrics: [{ field: "shipment_id", operation: "count", alias: "shipment_count" }]
@@ -114,19 +111,4 @@ describe("analytics routes", () => {
     await app.close();
   });
 
-  it("rejects an analytics request without a token", async () => {
-    const app = buildApp({ repository: { search: vi.fn() } });
-
-    const response = await app.inject({
-      method: "POST",
-      url: "/api/analytics/query",
-      payload: {
-        type: "kpis",
-        metrics: [{ field: "shipment_id", operation: "count", alias: "shipment_count" }]
-      }
-    });
-
-    expect(response.statusCode).toBe(401);
-    await app.close();
-  });
 });

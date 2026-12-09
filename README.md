@@ -25,8 +25,14 @@ Para executar a API localmente:
 npm run dev:backend
 ```
 
-As rotas analíticas usam `Authorization: Bearer local-development-token` por padrão.
-O seed usa `Authorization: Bearer local-seed-token`. Esses tokens são apenas para o ambiente local/demo.
+Para popular o Elasticsearch com dados sintéticos:
+
+```bash
+npm run seed --workspace @supply-chain/backend
+```
+
+O seed cria o índice `shipments` quando necessário e insere 5.000 remessas por padrão.
+Use `SEED_TOTAL` para alterar a quantidade durante testes.
 
 Os comandos específicos de frontend e backend serão adicionados junto com suas implementações.
 
