@@ -1,0 +1,12 @@
+{
+  "eyebrow": "Supply chain analytics",
+  "button_preview_description": "Button component preview based on the RotaFlow design system.",
+  "button_variants_title": "Button variants",
+  "button_variants_description": "Reference states from the Stitch component kit.",
+  "icon_aliases": {
+    "success": "success",
+    "delayed": "delayed",
+    "in_transit": "in transit",
+    "critical": "critical"
+  }
+}

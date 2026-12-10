@@ -6,14 +6,14 @@ import { executeAnalytics } from "./analytics.service.js";
 
 /**
  * @param {import('fastify').FastifyInstance} app
- * @param {{ repository?: Object, auth: Function }} options
+ * @param {{ repository?: Object }} options
  */
 export async function registerAnalyticsRoutes(app, options) {
   app.get("/api/analytics/schema", async () => ({
     fields: Object.values(ANALYTICS_FIELDS)
   }));
 
-  app.post("/api/analytics/query", { preHandler: options.auth }, async (request, reply) => {
+  app.post("/api/analytics/query", async (request, reply) => {
     try {
       assertValidAnalyticsRequest(request.body);
     } catch (error) {

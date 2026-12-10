@@ -1,0 +1,12 @@
+{
+  "eyebrow": "Análise da cadeia de suprimentos",
+  "button_preview_description": "Prévia do componente de botão baseada no design system RotaFlow.",
+  "button_variants_title": "Variantes de botão",
+  "button_variants_description": "Estados de referência do kit de componentes do Stitch.",
+  "icon_aliases": {
+    "success": "sucesso",
+    "delayed": "atraso",
+    "in_transit": "em trânsito",
+    "critical": "crítico"
+  }
+}

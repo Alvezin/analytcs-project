@@ -1,0 +1,13 @@
+{
+  "apply_filters": "Apply filters",
+  "clear_filters": "Clear filters",
+  "cancel": "Cancel",
+  "close": "Close",
+  "export_report": "Export report",
+  "export_csv": "Export CSV",
+  "cancel_shipment": "Cancel shipment",
+  "view_details": "View details",
+  "view_map": "View map",
+  "center_map": "Center map",
+  "retry": "Try again"
+}

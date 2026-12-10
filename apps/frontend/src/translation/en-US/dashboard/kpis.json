@@ -1,0 +1,6 @@
+{
+  "totalShipments": "Total shipments",
+  "onTimeDelivery": "On-time deliveries",
+  "delayedShipments": "Shipments with predicted delays",
+  "totalFreightCost": "Total freight cost"
+}

@@ -1,0 +1,156 @@
+# RotaFlow Design System
+
+This file contains the mandatory design and frontend implementation rules for AI agents working on RotaFlow.
+
+The complete reference is available in [`docs/design-system/`](docs/design-system/).
+
+## Product language
+
+- Use direct, precise and operational language.
+- Use sentence case for headings, buttons, labels and table headers.
+- Use the domain terms `Remessa`, `Centro de Distribuição (CD)`, `Em trânsito` and `Rota`.
+- User-facing content must be available in Portuguese (`pt-BR`) and English (`en-US`).
+
+## Vue component structure
+
+Every Vue component must use this order:
+
+```vue
+<template>
+  <!-- markup -->
+</template>
+
+<script>
+// component logic
+</script>
+
+<style scoped>
+/* component styles */
+</style>
+```
+
+Do not place `<script>` before `<template>` or `<style>` before `<script>`.
+
+Use Vue 3 Options API in application components unless a specific technical reason requires another API.
+
+## Internationalization
+
+All user-facing text must use `vue-i18n` and the `i18nService`.
+
+Translation keys must always use `snake_case`, for example `apply_filters`, never `applyFilters`.
+
+Never write translated content directly in templates, scripts or component attributes.
+
+```vue
+<!-- Wrong -->
+<button>Aplicar filtros</button>
+
+<!-- Correct -->
+<BaseButton>{{ $trans("common.actions.applyFilters") }}</BaseButton>
+```
+
+This rule applies to labels, buttons, links, placeholders, tooltips, accessible labels, empty/loading/error states, chart labels, table headers and validation messages.
+
+Every translation key must exist in both locale trees:
+
+```text
+apps/frontend/src/translation/pt-BR/
+apps/frontend/src/translation/en-US/
+```
+
+Use `$trans` in templates and `i18nService.trans()` in JavaScript outside templates.
+
+## Design tokens
+
+Use RotaFlow tokens for all visual decisions. Do not introduce raw colors, spacing, radius, typography or motion values when an existing token applies.
+
+```css
+/* Wrong */
+color: #022448;
+padding: 16px;
+
+/* Correct */
+color: var(--color-primary);
+padding: var(--space-md);
+```
+
+Token sources:
+
+```text
+apps/frontend/src/styles/tokens.css
+docs/design-system/tokens/
+```
+
+Important visual rules:
+
+- controls use `2px` to `4px` radius;
+- cards and panels use `6px` radius;
+- badges and filter chips use full radius;
+- standard borders use `1px` and `outline-variant`;
+- spacing follows the `4px`/`8px` scale;
+- focus uses a visible `2px` ring with `2px` offset;
+- respect `prefers-reduced-motion`.
+
+## Visual components
+
+Use existing RotaFlow components instead of recreating visual markup in feature screens.
+
+Generic UI components belong in `apps/frontend/src/components/ui/`.
+Analytics components belong in `apps/frontend/src/components/analytics/`.
+
+```vue
+<BaseButton variant="primary">
+  {{ $trans("common.actions.applyFilters") }}
+</BaseButton>
+```
+
+Do not repeat button, card, badge, input, modal or tooltip markup in dashboard components.
+
+## Icons
+
+All icons must be rendered through `AppIcon.vue`.
+
+```vue
+<AppIcon name="filter" />
+```
+
+Do not place Material Symbols markup directly in feature components. Use semantic aliases from the icon registry when available.
+
+Icon-only actions must have a translated accessible label:
+
+```vue
+<BaseButton
+  variant="icon"
+  icon="map"
+  :aria-label="$trans('common.actions.viewMap')"
+/>
+```
+
+Icons next to visible text must be hidden from assistive technology by the icon component.
+
+## Data visualization
+
+- Use `chart-series-*` tokens for categorical series.
+- Use status colors only when the visualization represents an operational status.
+- Every data widget must support loading, empty and error states.
+- Do not communicate meaning through color alone.
+- Keep chart configuration in analytics components or chart mappers, not generic UI components.
+
+## Accessibility
+
+- Target WCAG 2.2 AA.
+- All interactive elements must be keyboard accessible.
+- Use semantic HTML before adding ARIA roles.
+- Prefer `<button>` or `<a>` over `div[role="button"]`.
+- Use `aria-live="polite"` for normal data updates and `role="alert"` for critical errors.
+- Provide an accessible alternative for charts and maps.
+
+## Reference
+
+For complete tokens, component variants and integration rules, read:
+
+```text
+docs/design-system/specification.md
+docs/design-system/guidelines/
+docs/design-system/integrations/
+```

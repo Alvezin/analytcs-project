@@ -1,0 +1,7 @@
+{
+  "loading": "Loading data",
+  "empty": "No shipments found for the selected filters.",
+  "error": "The data could not be loaded.",
+  "clear_filters": "Clear filters",
+  "disabled": "Disabled"
+}
