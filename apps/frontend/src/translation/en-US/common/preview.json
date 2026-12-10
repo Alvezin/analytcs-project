@@ -3,6 +3,32 @@
   "button_preview_description": "Button component preview based on the RotaFlow design system.",
   "button_variants_title": "Button variants",
   "button_variants_description": "Reference states from the Stitch component kit.",
+  "input_variants_title": "Input field variants",
+  "input_variants_description": "Reference states for the Stitch Input Field component.",
+  "input_states": {
+    "default": "Default",
+    "error": "Error",
+    "disabled": "Disabled",
+    "search": "Search with icon"
+  },
+  "input_labels": {
+    "shipment_code": "Shipment code",
+    "distribution_center": "Distribution center (DC)",
+    "carrier": "Linked carrier",
+    "search": "Search route, license plate or destination"
+  },
+  "input_placeholders": {
+    "shipment_code": "E.g.: REM-2026-0842",
+    "search": "E.g.: BR-116, ABC-1D23 or DC-999"
+  },
+  "input_hints": {
+    "shipment_code": "Enter the shipment's unique identifier",
+    "carrier": "Defined automatically by the contract",
+    "search": "Filters active shipments in real time"
+  },
+  "input_errors": {
+    "distribution_center": "DC code was not found in the database"
+  },
   "icon_aliases": {
     "success": "success",
     "delayed": "delayed",

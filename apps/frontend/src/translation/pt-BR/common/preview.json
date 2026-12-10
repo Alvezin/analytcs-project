@@ -3,6 +3,32 @@
   "button_preview_description": "Prévia do componente de botão baseada no design system RotaFlow.",
   "button_variants_title": "Variantes de botão",
   "button_variants_description": "Estados de referência do kit de componentes do Stitch.",
+  "input_variants_title": "Variantes de campo de entrada",
+  "input_variants_description": "Estados de referência do componente Input Field do Stitch.",
+  "input_states": {
+    "default": "Padrão",
+    "error": "Erro",
+    "disabled": "Desabilitado",
+    "search": "Busca com ícone"
+  },
+  "input_labels": {
+    "shipment_code": "Código da remessa",
+    "distribution_center": "Centro de Distribuição (CD)",
+    "carrier": "Transportadora vinculada",
+    "search": "Buscar rota, placa ou destino"
+  },
+  "input_placeholders": {
+    "shipment_code": "Ex.: REM-2026-0842",
+    "search": "Ex.: BR-116, ABC-1D23 ou CD-999"
+  },
+  "input_hints": {
+    "shipment_code": "Informe o identificador único da carga",
+    "carrier": "Definida automaticamente pelo contrato",
+    "search": "Filtra remessas ativas em tempo real"
+  },
+  "input_errors": {
+    "distribution_center": "Código do CD não localizado na base"
+  },
   "icon_aliases": {
     "success": "sucesso",
     "delayed": "atraso",
