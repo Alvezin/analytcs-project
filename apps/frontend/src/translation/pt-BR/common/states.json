@@ -2,5 +2,6 @@
   "loading": "Carregando dados",
   "empty": "Nenhuma remessa encontrada para os filtros selecionados.",
   "error": "Não foi possível carregar os dados.",
-  "clearFilters": "Limpar filtros"
+  "clear_filters": "Limpar filtros",
+  "disabled": "Desabilitado"
 }

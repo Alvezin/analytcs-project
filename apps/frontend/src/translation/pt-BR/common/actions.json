@@ -1,10 +1,13 @@
 {
-  "applyFilters": "Aplicar filtros",
-  "clearFilters": "Limpar filtros",
+  "apply_filters": "Aplicar filtros",
+  "clear_filters": "Limpar filtros",
   "cancel": "Cancelar",
   "close": "Fechar",
-  "exportReport": "Exportar relatório",
-  "exportCsv": "Exportar CSV",
-  "viewDetails": "Ver detalhes",
+  "export_report": "Exportar relatório",
+  "export_csv": "Exportar CSV",
+  "cancel_shipment": "Cancelar remessa",
+  "view_details": "Ver detalhes",
+  "view_map": "Visualizar no mapa",
+  "center_map": "Centralizar mapa",
   "retry": "Tentar novamente"
 }

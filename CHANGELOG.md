@@ -9,6 +9,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o pr
 ### Added
 
 - Preparação inicial para os componentes Vue do RotaFlow.
+- Incluido componente BaseButton.
 
 ## [0.1.0] - 2026-12-09
 

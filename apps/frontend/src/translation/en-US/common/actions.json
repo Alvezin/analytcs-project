@@ -1,10 +1,13 @@
 {
-  "applyFilters": "Apply filters",
-  "clearFilters": "Clear filters",
+  "apply_filters": "Apply filters",
+  "clear_filters": "Clear filters",
   "cancel": "Cancel",
   "close": "Close",
-  "exportReport": "Export report",
-  "exportCsv": "Export CSV",
-  "viewDetails": "View details",
+  "export_report": "Export report",
+  "export_csv": "Export CSV",
+  "cancel_shipment": "Cancel shipment",
+  "view_details": "View details",
+  "view_map": "View map",
+  "center_map": "Center map",
   "retry": "Try again"
 }
