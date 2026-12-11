@@ -3,6 +3,79 @@
   "button_preview_description": "Prévia do componente de botão baseada no design system RotaFlow.",
   "button_variants_title": "Variantes de botão",
   "button_variants_description": "Estados de referência do kit de componentes do Stitch.",
+  "input_variants_title": "Variantes de campo de entrada",
+  "input_variants_description": "Estados de referência do componente Input Field do Stitch.",
+  "input_states": {
+    "default": "Padrão",
+    "error": "Erro",
+    "disabled": "Desabilitado",
+    "search": "Busca com ícone"
+  },
+  "input_labels": {
+    "shipment_code": "Código da remessa",
+    "distribution_center": "Centro de Distribuição (CD)",
+    "carrier": "Transportadora vinculada",
+    "search": "Buscar rota, placa ou destino"
+  },
+  "input_placeholders": {
+    "shipment_code": "Ex.: REM-2026-0842",
+    "search": "Ex.: BR-116, ABC-1D23 ou CD-999"
+  },
+  "input_hints": {
+    "shipment_code": "Informe o identificador único da carga",
+    "carrier": "Definida automaticamente pelo contrato",
+    "search": "Filtra remessas ativas em tempo real"
+  },
+  "input_errors": {
+    "distribution_center": "Código do CD não localizado na base"
+  },
+  "card_variants_title": "Variantes de card",
+  "card_variants_description": "Cards de containment baseados no design system RotaFlow.",
+  "card_states": {
+    "kpi": "Card de KPI / exibição",
+    "kpi_alert": "Card de KPI / alerta",
+    "action": "Card com ação",
+    "interactive": "Card interativo"
+  },
+  "card_kpi": {
+    "title": "OTIF — Entregas no prazo",
+    "subtitle": "Últimos 30 dias · Malha nacional",
+    "trend": "+1,8% vs. mês anterior"
+  },
+  "card_kpi_alert": {
+    "title": "Remessas com atraso previsto",
+    "subtitle": "Monitoramento ativo · Tempo real",
+    "trend": "3 acima de 4h"
+  },
+  "card_action": {
+    "title": "Relatório de gargalos — CD Cajamar",
+    "meta": "Atualizado em 08/12/2026 às 14:30",
+    "description": "O tempo médio de doca subiu para 3h15min na janela da manhã devido ao pico de recebimento regional."
+  },
+  "card_interactive": {
+    "title": "Focar corredor Sudeste no mapa",
+    "description": "Centraliza a visualização nos 6 centros de distribuição da região."
+  },
+  "chart_widget_title": "Chart widget",
+  "chart_widget_description": "Container específico para gráficos e indicadores analíticos.",
+  "chart_widgets": {
+    "placeholder": "Área reservada para o gráfico",
+    "open": "Abrir detalhes do gráfico",
+    "expand": "Expandir gráfico",
+    "empty": "Nenhum dado disponível para este gráfico",
+    "volume": {
+      "title": "Volume por modal de transporte",
+      "subtitle": "Clique em uma categoria para ver detalhes",
+      "source": "Fonte: Elasticsearch",
+      "columns": "6 colunas"
+    },
+    "otif": {
+      "title": "OTIF semanal por corredor",
+      "subtitle": "Meta operacional: 95,0%",
+      "source": "Fonte: Telemetria TMS",
+      "columns": "6 colunas"
+    }
+  },
   "icon_aliases": {
     "success": "sucesso",
     "delayed": "atraso",
