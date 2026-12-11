@@ -29,6 +29,53 @@
   "input_errors": {
     "distribution_center": "DC code was not found in the database"
   },
+  "card_variants_title": "Card variants",
+  "card_variants_description": "Containment cards based on the RotaFlow design system.",
+  "card_states": {
+    "kpi": "KPI / display card",
+    "kpi_alert": "KPI / alert card",
+    "action": "Action card",
+    "interactive": "Interactive card"
+  },
+  "card_kpi": {
+    "title": "OTIF — On-time deliveries",
+    "subtitle": "Last 30 days · National network",
+    "trend": "+1.8% vs. previous month"
+  },
+  "card_kpi_alert": {
+    "title": "Shipments with predicted delay",
+    "subtitle": "Active monitoring · Real time",
+    "trend": "3 above 4h"
+  },
+  "card_action": {
+    "title": "Bottleneck report — Cajamar DC",
+    "meta": "Updated on 12/08/2026 at 14:30",
+    "description": "Average dock time increased to 3h15min in the morning window due to the regional receiving peak."
+  },
+  "card_interactive": {
+    "title": "Focus Southeast corridor on map",
+    "description": "Centers the view on the region's 6 distribution centers."
+  },
+  "chart_widget_title": "Chart widget",
+  "chart_widget_description": "A specialized container for charts and analytics indicators.",
+  "chart_widgets": {
+    "placeholder": "Reserved chart area",
+    "open": "Open chart details",
+    "expand": "Expand chart",
+    "empty": "No data available for this chart",
+    "volume": {
+      "title": "Volume by transport mode",
+      "subtitle": "Click a category for details",
+      "source": "Source: Elasticsearch",
+      "columns": "6 columns"
+    },
+    "otif": {
+      "title": "OTIF weekly by corridor",
+      "subtitle": "Operational target: 95.0%",
+      "source": "Source: TMS telemetry",
+      "columns": "6 columns"
+    }
+  },
   "icon_aliases": {
     "success": "success",
     "delayed": "delayed",

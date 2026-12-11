@@ -18,7 +18,8 @@ export const ICONS = Object.freeze({
   critical: "error",
   cancelled: "cancel",
   delivered: "task_alt",
-  loading: "progress_activity"
+  loading: "progress_activity",
+  drag: "drag_indicator"
 });
 
 /**

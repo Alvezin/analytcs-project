@@ -9,6 +9,7 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o pr
 ### Added
 
 - Criado BaseInput e suas variantes.
+- Criado Cards e suas variantes
 
 ## [1.0.0] - 2026-12-09
 
