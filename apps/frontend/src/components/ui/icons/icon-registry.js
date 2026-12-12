@@ -22,7 +22,8 @@ export const ICONS = Object.freeze({
   drag: "drag_indicator",
   pause: "pause",
   play: "play_arrow",
-  reset: "restart_alt"
+  reset: "restart_alt",
+  dashboard: "dashboard"
 });
 
 /**

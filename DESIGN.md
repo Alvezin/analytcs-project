@@ -60,6 +60,47 @@ apps/frontend/src/translation/en-US/
 
 Use `$trans` in templates and `i18nService.trans()` in JavaScript outside templates.
 
+## Vue Router and view modules
+
+The frontend must use Vue Router for navigation.
+
+The central router is initialized only in:
+
+```text
+apps/frontend/src/router/router.js
+```
+
+Route definitions belong to their feature module under `views/`:
+
+```text
+apps/frontend/src/views/<module>/partials/routes.ts
+```
+
+The central `router.js` must discover route files automatically with `import.meta.glob` and must not manually import each module route file.
+
+Every view module must follow this structure:
+
+```text
+views/<module>/
+├── View.vue
+├── List.vue       # when the module has a list screen
+├── Form.vue       # when the module has a form screen
+└── partials/
+    └── routes.ts
+```
+
+Rules:
+
+- `View.vue` is the default base view for every module;
+- `List.vue` is used for list screens;
+- `Form.vue` is used for create/edit forms;
+- additional views use PascalCase names that describe their responsibility;
+- `partials/routes.ts` exports an array of Vue Router route records;
+- route names use `snake_case`;
+- route files must lazy-load their view components when appropriate;
+- feature navigation must use `RouterLink` instead of hardcoded links;
+- every route view must follow the Vue component, i18n, token and accessibility rules in this document.
+
 ## Design tokens
 
 Use RotaFlow tokens for all visual decisions. Do not introduce raw colors, spacing, radius, typography or motion values when an existing token applies.

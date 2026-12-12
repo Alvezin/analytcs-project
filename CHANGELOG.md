@@ -10,7 +10,11 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o pr
 
 - Criado componente de modal.
 - Criado componente de badge.
-- Criado componente countdown timer. 
+- Criado componente countdown timer.
+- Criado componentes base para o dashboard.
+- Criado rota da dashboard.
+- Incluido novas regras no DESIGN.md
+
 
 ## [1.2.0] - 2026-12-10
 
