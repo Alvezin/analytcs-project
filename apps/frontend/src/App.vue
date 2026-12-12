@@ -188,15 +188,114 @@
         </ChartWidget>
       </div>
     </section>
+
+    <section class="remaining-components-preview" aria-labelledby="remaining-components-title">
+      <div class="button-preview__heading">
+        <h2 id="remaining-components-title">{{ $trans("common.preview.remaining_components_title") }}</h2>
+        <p>{{ $trans("common.preview.remaining_components_description") }}</p>
+      </div>
+
+      <div class="remaining-components-preview__group">
+        <div>
+          <p class="input-preview__state">{{ $trans("common.preview.badge_title") }}</p>
+          <div class="remaining-components-preview__badges">
+            <BaseBadge
+              :label="$trans('common.preview.badges.on_time')"
+              variant="on_time"
+              icon="success"
+            />
+            <BaseBadge
+              :label="$trans('common.preview.badges.in_transit')"
+              variant="in_transit"
+              icon="inTransit"
+            />
+            <BaseBadge
+              :label="$trans('common.preview.badges.delayed')"
+              variant="delayed"
+              icon="delayed"
+            />
+            <BaseBadge
+              :label="$trans('common.preview.badges.critical')"
+              variant="critical"
+              icon="critical"
+            />
+            <BaseBadge
+              :label="$trans('common.preview.badges.cancelled')"
+              variant="cancelled"
+              icon="cancelled"
+            />
+            <BaseBadge
+              :label="$trans('common.preview.badges.delivered')"
+              variant="delivered"
+              icon="delivered"
+            />
+            <BaseBadge label="12" variant="numeric" />
+            <BaseBadge
+              :label="$trans('common.preview.badges.active')"
+              variant="activity"
+            />
+          </div>
+        </div>
+
+        <div>
+          <p class="input-preview__state">{{ $trans("common.preview.countdown_title") }}</p>
+          <CountdownTimer
+            :seconds="274"
+            :label="$trans('common.preview.countdown_label')"
+            :complete-text="$trans('common.preview.countdown_complete')"
+            :active-text="$trans('common.preview.countdown_active')"
+            :paused-text="$trans('common.preview.countdown_paused')"
+            :pause-label="$trans('common.preview.countdown_pause')"
+            :resume-label="$trans('common.preview.countdown_resume')"
+            :reset-label="$trans('common.preview.countdown_reset')"
+          />
+          <CountdownTimer
+            class="remaining-components-preview__countdown"
+            :seconds="192"
+            :label="$trans('common.preview.countdown_label')"
+            :complete-text="$trans('common.preview.countdown_complete')"
+            :active-text="$trans('common.preview.countdown_active')"
+            :paused-text="$trans('common.preview.countdown_paused')"
+            :pause-label="$trans('common.preview.countdown_pause')"
+            :resume-label="$trans('common.preview.countdown_resume')"
+            :reset-label="$trans('common.preview.countdown_reset')"
+            initial-status="paused"
+          />
+        </div>
+
+        <div>
+          <p class="input-preview__state">{{ $trans("common.preview.modal_title") }}</p>
+          <BaseButton variant="secondary" @click="isModalOpen = true">
+            {{ $trans("common.preview.modal_open") }}
+          </BaseButton>
+        </div>
+      </div>
+    </section>
+
+    <BaseModal
+      v-model="isModalOpen"
+      :title="$trans('common.preview.modal_heading')"
+      :close-label="$trans('common.actions.close')"
+    >
+      <p>{{ $trans("common.preview.modal_description") }}</p>
+      <template #footer>
+        <BaseButton variant="primary" @click="isModalOpen = false">
+          {{ $trans("common.actions.close") }}
+        </BaseButton>
+      </template>
+    </BaseModal>
   </main>
 </template>
 
 <script>
 import AppIcon from "./components/ui/AppIcon.vue";
 import ActionCard from "./components/ui/ActionCard.vue";
+import BaseBadge from "./components/ui/BaseBadge.vue";
 import BaseButton from "./components/ui/BaseButton.vue";
 import BaseInput from "./components/ui/BaseInput.vue";
+import BaseModal from "./components/ui/BaseModal.vue";
 import ChartWidget from "./components/analytics/ChartWidget.vue";
+import CountdownTimer from "./components/ui/CountdownTimer.vue";
 import InteractiveCard from "./components/ui/InteractiveCard.vue";
 import KpiCard from "./components/ui/KpiCard.vue";
 
@@ -206,16 +305,20 @@ export default {
   components: {
     AppIcon,
     ActionCard,
+    BaseBadge,
     BaseButton,
     BaseInput,
+    BaseModal,
     ChartWidget,
+    CountdownTimer,
     InteractiveCard,
     KpiCard
   },
 
   data() {
     return {
-      productName: "RotaFlow"
+      productName: "RotaFlow",
+      isModalOpen: false
     };
   }
 };
@@ -365,6 +468,30 @@ export default {
   font-size: 13px;
 }
 
+.remaining-components-preview {
+  width: min(100%, 920px);
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  background: var(--color-surface);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+}
+
+.remaining-components-preview__group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-outline-variant);
+}
+
+.remaining-components-preview__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
 @media (max-width: 720px) {
   .input-preview__grid,
   .card-preview__grid,
@@ -375,6 +502,10 @@ export default {
   .input-preview__item--search,
   .card-preview__item--wide {
     grid-column: auto;
+  }
+
+  .remaining-components-preview__group {
+    grid-template-columns: 1fr;
   }
 }
 </style>

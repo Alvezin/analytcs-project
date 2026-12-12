@@ -76,6 +76,30 @@
       "columns": "6 columns"
     }
   },
+  "remaining_components_title": "Remaining components",
+  "remaining_components_description": "Badge, modal and countdown timer from the design system.",
+  "badge_title": "Status badges",
+  "badges": {
+    "on_time": "On time",
+    "in_transit": "In transit",
+    "delayed": "Delayed",
+    "critical": "Critical",
+    "cancelled": "Cancelled",
+    "delivered": "Delivered",
+    "active": "Active"
+  },
+  "countdown_title": "Countdown timer",
+  "countdown_label": "Time remaining for delivery",
+  "countdown_complete": "Time expired",
+  "countdown_active": "Updates in",
+  "countdown_paused": "Paused",
+  "countdown_pause": "Pause timer",
+  "countdown_resume": "Resume timer",
+  "countdown_reset": "Reset timer",
+  "modal_title": "Modal",
+  "modal_open": "Open details",
+  "modal_heading": "Shipment details",
+  "modal_description": "This modal presents additional information without leaving the context of the main screen.",
   "icon_aliases": {
     "success": "success",
     "delayed": "delayed",

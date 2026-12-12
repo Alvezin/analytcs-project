@@ -76,6 +76,30 @@
       "columns": "6 colunas"
     }
   },
+  "remaining_components_title": "Componentes restantes",
+  "remaining_components_description": "Badge, modal e contador regressivo do design system.",
+  "badge_title": "Status badges",
+  "badges": {
+    "on_time": "No prazo",
+    "in_transit": "Em trânsito",
+    "delayed": "Atrasada",
+    "critical": "Crítica",
+    "cancelled": "Cancelada",
+    "delivered": "Entregue",
+    "active": "Ativo"
+  },
+  "countdown_title": "Countdown timer",
+  "countdown_label": "Tempo restante para a entrega",
+  "countdown_complete": "Prazo encerrado",
+  "countdown_active": "Atualiza em",
+  "countdown_paused": "Pausado",
+  "countdown_pause": "Pausar contador",
+  "countdown_resume": "Continuar contador",
+  "countdown_reset": "Reiniciar contador",
+  "modal_title": "Modal",
+  "modal_open": "Abrir detalhes",
+  "modal_heading": "Detalhes da remessa",
+  "modal_description": "Este modal apresenta informações complementares sem deixar o contexto da tela principal.",
   "icon_aliases": {
     "success": "sucesso",
     "delayed": "atraso",
