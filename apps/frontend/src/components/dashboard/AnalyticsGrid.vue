@@ -2,17 +2,26 @@
   <section class="analytics-grid" :aria-label="sectionLabel">
     <div class="analytics-grid__heading"><h2>{{ title }}</h2><p>{{ description }}</p></div>
     <div class="analytics-grid__cards">
-      <ChartWidget v-for="widget in widgets" :key="widget.title" v-bind="widget">
-        <template #chart><SkeletonLoader variant="block" height="230px" /></template>
+      <ChartWidget v-for="widget in widgets" :key="widget.id || widget.title" v-bind="widget" :loading="loading || widget.loading" :error="error || widget.error">
+        <template #chart>
+          <ChartRenderer
+            v-if="!widget.empty && widget.categories && widget.series"
+            :kind="widget.kind"
+            :categories="widget.categories"
+            :series="widget.series"
+          />
+          <SkeletonLoader v-else variant="block" height="230px" />
+        </template>
       </ChartWidget>
     </div>
   </section>
 </template>
 
 <script>
+import ChartRenderer from "../analytics/ChartRenderer.vue";
 import ChartWidget from "../analytics/ChartWidget.vue";
 import SkeletonLoader from "../ui/SkeletonLoader.vue";
-export default { name:"AnalyticsGrid", components:{ChartWidget,SkeletonLoader}, props:{title:{type:String,required:true},description:{type:String,required:true},sectionLabel:{type:String,required:true},widgets:{type:Array,required:true}} };
+export default { name:"AnalyticsGrid", components:{ChartRenderer,ChartWidget,SkeletonLoader}, props:{title:{type:String,required:true},description:{type:String,required:true},sectionLabel:{type:String,required:true},widgets:{type:Array,required:true},loading:{type:Boolean,default:false},error:{type:String,default:null}} };
 </script>
 
 <style scoped>

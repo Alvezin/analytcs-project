@@ -136,7 +136,14 @@
     "dc_label": "Distribution center (DC)",
     "dc_value": "All DCs (12)",
     "carrier_label": "Carrier",
-    "carrier_value": "All carriers"
+    "carrier_value": "All carriers",
+    "status_label": "Shipment status",
+    "status_all": "All statuses",
+    "status_in_transit": "In transit",
+    "status_delayed": "Delayed",
+    "status_critical": "Critical",
+    "network_error": "Could not connect to the server.",
+    "query_error": "Could not load dashboard indicators."
   },
   "icon_aliases": {
     "success": "success",

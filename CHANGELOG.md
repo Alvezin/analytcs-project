@@ -8,12 +8,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o pr
 
 ### Added
 
+- Adicionada sincronização automática das dependências nos containers de desenvolvimento baseada no `package-lock.json`.
+- Integrada a dashboard ao endpoint de analytics com filtros, estados de carregamento e gráficos ApexCharts.
 - Criado componente de modal.
 - Criado componente de badge.
 - Criado componente countdown timer.
 - Criado componentes base para o dashboard.
 - Criado rota da dashboard.
 - Incluido novas regras no DESIGN.md
+- Incluido script para atualizar pacotes do projeto.
 
 
 ## [1.2.0] - 2026-12-10

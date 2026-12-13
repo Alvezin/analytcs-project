@@ -2,6 +2,7 @@ const CARRIERS = ["Maersk Line", "CMA CGM", "DHL Aviation", "LATAM Cargo", "FedE
 const MODALS = ["maritime", "air", "road"];
 const STATUSES = ["on-time", "delayed", "in-transit", "critical", "cancelled", "delivered"];
 const CARGO_CATEGORIES = ["electronics", "automotive", "pharmaceuticals", "food", "textiles"];
+const DISTRIBUTION_CENTERS = ["CD Cajamar (SP)", "CD Curitiba (PR)", "CD Betim (MG)", "CD Recife (PE)"];
 const COUNTRIES = [
   { code: "BR", lat: -14.235, lng: -51.925 },
   { code: "DE", lat: 51.165, lng: 10.451 },
@@ -28,6 +29,9 @@ export function createShipmentFactory(random, startDate = new Date("2026-01-01T0
       const estimatedDays = estimatedTransitDays(modal, random);
       const status = pick(STATUSES, random);
       const delay = status === "delayed" || status === "critical" ? integer(random, 1, 12) : integer(random, 0, 2);
+      const delayHours = status === "delayed" || status === "critical" ? integer(random, 2, 12) : integer(random, 0, 1);
+      const distanceKm = integer(random, 80, 4200);
+      const freightCostUsd = Number((integer(random, 800, 25000) + random()).toFixed(2));
       const createdAt = new Date(startDate.getTime() + integer(random, 0, 364) * 86400000);
 
       return {
@@ -38,8 +42,12 @@ export function createShipmentFactory(random, startDate = new Date("2026-01-01T0
         origin_country: origin.code,
         destination_country: destination.code,
         cargo_category: pick(CARGO_CATEGORIES, random),
+        distribution_center: pick(DISTRIBUTION_CENTERS, random),
         weight_kg: integer(random, 200, 25000),
-        freight_cost_usd: Number((integer(random, 800, 25000) + random()).toFixed(2)),
+        freight_cost_usd: freightCostUsd,
+        freight_cost_brl: Number((freightCostUsd * 5.1).toFixed(2)),
+        distance_km: distanceKm,
+        delay_hours: delayHours,
         estimated_days: estimatedDays,
         actual_days: estimatedDays + delay,
         created_at: createdAt.toISOString(),

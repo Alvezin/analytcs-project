@@ -13,3 +13,5 @@ export {
   assertValidAnalyticsRequest
 } from "./analytics-request.js";
 export { createAnalyticsResponse } from "./analytics-response.js";
+export { assertValidDashboardRequest } from "./dashboard-request.js";
+export { createDashboardResponse } from "./dashboard-response.js";

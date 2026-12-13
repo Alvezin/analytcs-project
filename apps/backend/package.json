@@ -9,6 +9,7 @@
     "fastify": "^5.6.1"
   },
   "scripts": {
+    "dev": "node --watch src/server.js",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "seed": "node src/seed.js"

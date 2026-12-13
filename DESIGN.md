@@ -60,6 +60,33 @@ apps/frontend/src/translation/en-US/
 
 Use `$trans` in templates and `i18nService.trans()` in JavaScript outside templates.
 
+## Frontend services
+
+All HTTP communication must use Axios through the shared client in:
+
+```text
+apps/frontend/src/services/apiClient.js
+```
+
+Every domain module must have a service that extends `BaseService`:
+
+```text
+apps/frontend/src/services/BaseService.js
+apps/frontend/src/services/<module>/<Module>Service.js
+```
+
+The domain service registers the routes it owns. Base CRUD methods such as `get`, `list`, `getById`, `post`, `put`, `patch` and `delete` should be inherited from `BaseService`. Add custom methods only when the operation cannot be expressed by the inherited methods.
+
+Rules:
+
+- a route must have exactly one owning domain service;
+- a service must not call routes owned by another service;
+- routes must not be duplicated across services;
+- custom Axios options may be passed to the base operation;
+- components must never call Axios directly;
+- all HTTP errors must be normalized as `ServiceError`;
+- services return the API payload on success and throw `ServiceError` on failure.
+
 ## Vue Router and view modules
 
 The frontend must use Vue Router for navigation.

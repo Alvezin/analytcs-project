@@ -136,7 +136,14 @@
     "dc_label": "Centro de Distribuição (CD)",
     "dc_value": "Todos os CDs (12)",
     "carrier_label": "Transportadora",
-    "carrier_value": "Todas as transportadoras"
+    "carrier_value": "Todas as transportadoras",
+    "status_label": "Status da remessa",
+    "status_all": "Todos os status",
+    "status_in_transit": "Em trânsito",
+    "status_delayed": "Atrasada",
+    "status_critical": "Crítica",
+    "network_error": "Não foi possível conectar ao servidor.",
+    "query_error": "Não foi possível carregar os indicadores da dashboard."
   },
   "icon_aliases": {
     "success": "sucesso",
