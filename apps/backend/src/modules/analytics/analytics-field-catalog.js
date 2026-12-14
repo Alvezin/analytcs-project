@@ -12,8 +12,12 @@ export const ANALYTICS_FIELD_CATALOG = Object.freeze({
   origin_country: field("origin_country"),
   destination_country: field("destination_country"),
   cargo_category: field("cargo_category"),
+  distribution_center: field("distribution_center"),
   weight_kg: field("weight_kg"),
   freight_cost_usd: field("freight_cost_usd"),
+  freight_cost_brl: field("freight_cost_brl"),
+  distance_km: field("distance_km"),
+  delay_hours: field("delay_hours"),
   estimated_days: field("estimated_days"),
   actual_days: field("actual_days"),
   created_at: field("created_at")

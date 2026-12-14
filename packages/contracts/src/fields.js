@@ -50,6 +50,11 @@ export const ANALYTICS_FIELDS = Object.freeze({
     type: "keyword",
     capabilities: Object.freeze(["dimension", "filter", "sort"])
   }),
+  distribution_center: Object.freeze({
+    name: "distribution_center",
+    type: "keyword",
+    capabilities: Object.freeze(["dimension", "filter", "sort"])
+  }),
   weight_kg: Object.freeze({
     name: "weight_kg",
     type: "number",
@@ -57,6 +62,21 @@ export const ANALYTICS_FIELDS = Object.freeze({
   }),
   freight_cost_usd: Object.freeze({
     name: "freight_cost_usd",
+    type: "number",
+    capabilities: Object.freeze(["metric", "filter", "sort"])
+  }),
+  freight_cost_brl: Object.freeze({
+    name: "freight_cost_brl",
+    type: "number",
+    capabilities: Object.freeze(["metric", "filter", "sort"])
+  }),
+  distance_km: Object.freeze({
+    name: "distance_km",
+    type: "number",
+    capabilities: Object.freeze(["metric", "filter", "sort"])
+  }),
+  delay_hours: Object.freeze({
+    name: "delay_hours",
     type: "number",
     capabilities: Object.freeze(["metric", "filter", "sort"])
   }),

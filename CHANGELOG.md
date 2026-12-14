@@ -6,21 +6,40 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o pr
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-12-10
+## [1.3.0] - 2026-12-13
+
+### Added
+
+- Adicionada sincronização automática das dependências nos containers de desenvolvimento baseada no `package-lock.json`.
+- Integrada a dashboard ao endpoint de analytics com filtros, estados de carregamento e gráficos ApexCharts.
+- Criado componente de modal.
+- Criado componente de badge.
+- Criado componente countdown timer.
+- Criado componentes base para o dashboard.
+- Criado rota da dashboard.
+- Incluido novas regras no DESIGN.md
+- Incluido script para atualizar pacotes do projeto.
+
+### Changed
+
+- Alterado container docker de dev e vite config para aceitar o hot reload.
+- Alteracao do tokens e layout do sistema para deixar as cores dos charts visiveis no dark mode.
+
+## [1.2.0] - 2026-12-10
 
 ### Added
 
 - Criado BaseInput e suas variantes.
 - Criado Cards e suas variantes
 
-## [1.0.0] - 2026-12-09
+## [1.1.0] - 2026-12-09
 
 ### Added
 
 - Preparação inicial para os componentes Vue do RotaFlow.
 - Incluido componente BaseButton.
 
-## [0.1.0] - 2026-12-09
+## [1.0.0] - 2026-12-09
 
 ### Added
 

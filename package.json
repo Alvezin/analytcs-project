@@ -13,7 +13,11 @@
     "dev:frontend": "npm run dev --workspace @supply-chain/frontend",
     "dev:backend": "npm run dev --workspace @supply-chain/backend",
     "infra:up": "docker compose -f infra/docker-compose.yml up -d",
-    "infra:down": "docker compose -f infra/docker-compose.yml down"
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "docker:dev:up": "docker compose -f infra/docker-compose.dev.yml up -d --build",
+    "docker:dev:down": "docker compose -f infra/docker-compose.dev.yml down",
+    "docker:dev:logs": "docker compose -f infra/docker-compose.dev.yml logs -f",
+    "docker:dev:reset": "docker compose -f infra/docker-compose.dev.yml down -v"
   },
   "devDependencies": {
     "vitest": "^3.2.4"

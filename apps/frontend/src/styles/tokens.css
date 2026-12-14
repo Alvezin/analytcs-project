@@ -26,6 +26,8 @@
   --color-chart-series-5: #475569;
   --color-chart-series-6: #9a3412;
   --color-chart-series-muted: #94a3b8;
+  --color-chart-text: #43474e;
+  --color-chart-grid: #c4c6cf;
 
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Geist", sans-serif;
@@ -59,5 +61,13 @@
     --color-outline: #8e9199;
     --color-outline-variant: #43474e;
     --color-focus: #adc8f5;
+    --color-chart-series-1: #8ab4f8;
+    --color-chart-series-2: #66c2ff;
+    --color-chart-series-3: #b39ddb;
+    --color-chart-series-4: #5eead4;
+    --color-chart-series-5: #cbd5e1;
+    --color-chart-series-6: #fb923c;
+    --color-chart-text: #c4c6cf;
+    --color-chart-grid: #59616d;
   }
 }

@@ -19,7 +19,11 @@ export const ICONS = Object.freeze({
   cancelled: "cancel",
   delivered: "task_alt",
   loading: "progress_activity",
-  drag: "drag_indicator"
+  drag: "drag_indicator",
+  pause: "pause",
+  play: "play_arrow",
+  reset: "restart_alt",
+  dashboard: "dashboard"
 });
 
 /**

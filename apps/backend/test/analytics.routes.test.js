@@ -65,6 +65,40 @@ describe("analytics routes", () => {
     await app.close();
   });
 
+  it("returns the dashboard response using frontend filters", async () => {
+    const repository = {
+      search: vi.fn().mockResolvedValue({
+        took: 3,
+        aggregations: {
+          total_shipments: { value: 1 },
+          on_time: { doc_count: 1 },
+          active_shipments: { doc_count: 0 },
+          predicted_delays: { doc_count: 0 },
+          critical_delays: { doc_count: 0 },
+          total_freight_brl: { value: 100 },
+          total_distance_km: { value: 10 }
+        }
+      })
+    };
+    const app = buildApp({ repository });
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/api/analytics/dashboard",
+      payload: { filters: [{ field: "status", operator: "equals", value: "on-time" }] }
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(response.json().kpis).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: "otif", value: 100 })
+    ]));
+    expect(repository.search).toHaveBeenCalledWith(expect.objectContaining({
+      query: expect.objectContaining({ bool: expect.any(Object) })
+    }));
+
+    await app.close();
+  });
+
   it("returns 400 for an invalid analytics request", async () => {
     const app = buildApp({ repository: { search: vi.fn() } });
 

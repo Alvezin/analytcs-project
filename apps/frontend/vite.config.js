@@ -1,19 +1,33 @@
 import { fileURLToPath, URL } from "node:url";
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import vue from "@vitejs/plugin-vue";
 
-export default defineConfig({
-  plugins: [vue()],
-  test: {
-    environment: "jsdom"
-  },
-  resolve: {
-    alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
-      "@contracts": fileURLToPath(new URL("../../packages/contracts/src", import.meta.url))
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, process.cwd(), "");
+
+  return {
+    plugins: [vue()],
+    test: {
+      environment: "jsdom"
+    },
+    resolve: {
+      alias: {
+        "@": fileURLToPath(new URL("./src", import.meta.url)),
+        "@contracts": fileURLToPath(new URL("../../packages/contracts/src", import.meta.url))
+      }
+    },
+    server: {
+      port: 5173,
+      watch: {
+        usePolling: env.VITE_USE_POLLING === "true",
+        interval: 100
+      },
+      proxy: {
+        "/api": {
+          target: env.VITE_DEV_API_URL || "http://localhost:3000",
+          changeOrigin: true
+        }
+      }
     }
-  },
-  server: {
-    port: 5173
-  }
+  };
 });
