@@ -6,6 +6,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o pr
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-13
+
 ### Added
 
 - Adicionada sincronização automática das dependências nos containers de desenvolvimento baseada no `package-lock.json`.
