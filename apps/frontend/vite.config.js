@@ -18,6 +18,10 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       port: 5173,
+      watch: {
+        usePolling: env.VITE_USE_POLLING === "true",
+        interval: 100
+      },
       proxy: {
         "/api": {
           target: env.VITE_DEV_API_URL || "http://localhost:3000",

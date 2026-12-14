@@ -18,6 +18,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o pr
 - Incluido novas regras no DESIGN.md
 - Incluido script para atualizar pacotes do projeto.
 
+### Changed
+
+- Alterado container docker de dev e vite config para aceitar o hot reload.
+- Alteracao do tokens e layout do sistema para deixar as cores dos charts visiveis no dark mode.
 
 ## [1.2.0] - 2026-12-10
 

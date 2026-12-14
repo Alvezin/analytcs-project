@@ -11,15 +11,27 @@ const DEFAULT_OPTIONS = {
   chart: {
     toolbar: { show: false },
     fontFamily: "Geist, sans-serif",
-    animations: { enabled: true }
+    animations: { enabled: true },
+    foreColor: "var(--color-chart-text)"
   },
   colors: COLORS,
   dataLabels: { enabled: false },
-  grid: { borderColor: "var(--color-outline-variant)" },
-  legend: { fontFamily: "Geist, sans-serif" },
+  grid: { borderColor: "var(--color-chart-grid)" },
+  legend: {
+    fontFamily: "Geist, sans-serif",
+    labels: { colors: "var(--color-chart-text)" }
+  },
   stroke: { curve: "smooth", width: 2 },
-  tooltip: { theme: "light" },
-  xaxis: { categories: [] }
+  tooltip: { theme: "dark" },
+  xaxis: {
+    categories: [],
+    labels: { style: { colors: "var(--color-chart-text)" } },
+    axisBorder: { color: "var(--color-chart-grid)" },
+    axisTicks: { color: "var(--color-chart-grid)" }
+  },
+  yaxis: {
+    labels: { style: { colors: ["var(--color-chart-text)"] } }
+  }
 };
 
 export function buildChartConfig({ kind = "bar", categories = [], series = [], options = {} } = {}) {
@@ -27,7 +39,8 @@ export function buildChartConfig({ kind = "bar", categories = [], series = [], o
   const baseOptions = {
     ...DEFAULT_OPTIONS,
     chart: { ...DEFAULT_OPTIONS.chart, type: kind === "donut" ? "donut" : kind },
-    xaxis: { ...DEFAULT_OPTIONS.xaxis, categories }
+    xaxis: { ...DEFAULT_OPTIONS.xaxis, categories },
+    yaxis: { ...DEFAULT_OPTIONS.yaxis }
   };
 
   if (kind === "donut") {
