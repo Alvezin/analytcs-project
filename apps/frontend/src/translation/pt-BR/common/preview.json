@@ -143,7 +143,12 @@
     "status_delayed": "Atrasada",
     "status_critical": "Crítica",
     "network_error": "Não foi possível conectar ao servidor.",
-    "query_error": "Não foi possível carregar os indicadores da dashboard."
+    "query_error": "Não foi possível carregar os indicadores da dashboard.",
+    "chart_series": {
+      "shipment_count": "Remessas",
+      "otif_percent": "OTIF",
+      "average_lead_time": "Lead time médio"
+    }
   },
   "icon_aliases": {
     "success": "sucesso",

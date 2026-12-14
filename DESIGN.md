@@ -87,6 +87,18 @@ Rules:
 - all HTTP errors must be normalized as `ServiceError`;
 - services return the API payload on success and throw `ServiceError` on failure.
 
+## Frontend formatting service
+
+All user-facing formatting must be centralized in:
+
+```text
+apps/frontend/src/services/formatService.js
+```
+
+The service is responsible for generic locale-aware dates, numbers, percentages and currency. Components, chart builders and feature modules must reuse an existing `formatService` method instead of implementing generic formatting inline.
+
+When a new generic formatting rule is needed, add a named method to `formatService.js`, cover it with tests, and then consume that method from the calling module. Domain-specific presentation modules, such as chart formatters, may compose these methods and own semantic mappings, but must not duplicate the underlying date, number, percentage or currency logic. Formatting must respect the locale selected in the application through `i18nService`.
+
 ## Vue Router and view modules
 
 The frontend must use Vue Router for navigation.

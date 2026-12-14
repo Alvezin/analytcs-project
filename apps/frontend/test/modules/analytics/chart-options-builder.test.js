@@ -1,7 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { buildChartConfig } from "../../../src/modules/analytics/charts/chart-options-builder.js";
+import { i18nService } from "../../../src/services/i18nService.js";
 
 describe("buildChartConfig", () => {
+  beforeEach(() => {
+    i18nService.setLocale("pt-BR");
+  });
+
   it("builds a categorical chart and preserves custom options", () => {
     const config = buildChartConfig({
       kind: "bar",
@@ -10,7 +15,7 @@ describe("buildChartConfig", () => {
       options: { plotOptions: { bar: { horizontal: true } } }
     });
 
-    expect(config.series).toEqual([{ name: "shipment_count", data: [10, 5] }]);
+    expect(config.series).toEqual([{ name: "Remessas", data: [10, 5] }]);
     expect(config.options.xaxis.categories).toEqual(["road", "air"]);
     expect(config.options.plotOptions.bar.horizontal).toBe(true);
     expect(config.options.chart.foreColor).toBe("var(--color-chart-text)");

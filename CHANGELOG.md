@@ -6,6 +6,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), e o pr
 
 ## [Unreleased]
 
+### Added
+- Criado `formatService` para centralizar formatação localizada de datas, números, percentuais e moedas.
+
+### Changed
+
+- Separadas as regras específicas de apresentação dos gráficos em `chart-formatters.js`.
+
 ## [1.3.0] - 2026-12-13
 
 ### Added

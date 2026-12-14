@@ -84,6 +84,7 @@ import DashboardToolbar from "./DashboardToolbar.vue";
 import FilterModal from "./FilterModal.vue";
 import KpiGrid from "./KpiGrid.vue";
 import dashboardService from "../../services/dashboard/DashboardService.js";
+import formatService from "../../services/formatService.js";
 
 export default {
   name: "DashboardScreen",
@@ -130,10 +131,10 @@ export default {
     kpis() {
       const apiKpis = Object.fromEntries((this.dashboardData?.kpis ?? []).map((item) => [item.id, item]));
       return [
-        { title: this.$trans("common.preview.dashboard.kpi_otif_title"), subtitle: this.$trans("common.preview.dashboard.kpi_otif_subtitle"), value: apiKpis.otif ? `${apiKpis.otif.value}%` : "—", trend: "", trendPositive: true, icon: "success", variant: "elevated" },
-        { title: this.$trans("common.preview.dashboard.kpi_active_title"), subtitle: this.$trans("common.preview.dashboard.kpi_active_subtitle"), value: apiKpis.active_shipments?.value ?? "—", trend: "", icon: "inTransit", variant: "elevated" },
-        { title: this.$trans("common.preview.dashboard.kpi_delay_title"), subtitle: this.$trans("common.preview.dashboard.kpi_delay_subtitle"), value: apiKpis.predicted_delays?.value ?? "—", trend: "", icon: "delayed", variant: "elevated" },
-        { title: this.$trans("common.preview.dashboard.kpi_cost_title"), subtitle: this.$trans("common.preview.dashboard.kpi_cost_subtitle"), value: apiKpis.average_cost_per_km ? `R$ ${apiKpis.average_cost_per_km.value}` : "—", trend: "", trendPositive: true, icon: "delivered", variant: "elevated" }
+        { title: this.$trans("common.preview.dashboard.kpi_otif_title"), subtitle: this.$trans("common.preview.dashboard.kpi_otif_subtitle"), value: apiKpis.otif ? formatService.percent(apiKpis.otif.value) : "—", trend: "", trendPositive: true, icon: "success", variant: "elevated" },
+        { title: this.$trans("common.preview.dashboard.kpi_active_title"), subtitle: this.$trans("common.preview.dashboard.kpi_active_subtitle"), value: apiKpis.active_shipments ? formatService.integer(apiKpis.active_shipments.value) : "—", trend: "", icon: "inTransit", variant: "elevated" },
+        { title: this.$trans("common.preview.dashboard.kpi_delay_title"), subtitle: this.$trans("common.preview.dashboard.kpi_delay_subtitle"), value: apiKpis.predicted_delays ? formatService.integer(apiKpis.predicted_delays.value) : "—", trend: "", icon: "delayed", variant: "elevated" },
+        { title: this.$trans("common.preview.dashboard.kpi_cost_title"), subtitle: this.$trans("common.preview.dashboard.kpi_cost_subtitle"), value: apiKpis.average_cost_per_km ? formatService.currency(apiKpis.average_cost_per_km.value) : "—", trend: "", trendPositive: true, icon: "delivered", variant: "elevated" }
       ];
     },
     widgets() {

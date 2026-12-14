@@ -143,7 +143,12 @@
     "status_delayed": "Delayed",
     "status_critical": "Critical",
     "network_error": "Could not connect to the server.",
-    "query_error": "Could not load dashboard indicators."
+    "query_error": "Could not load dashboard indicators.",
+    "chart_series": {
+      "shipment_count": "Shipments",
+      "otif_percent": "OTIF",
+      "average_lead_time": "Average lead time"
+    }
   },
   "icon_aliases": {
     "success": "success",

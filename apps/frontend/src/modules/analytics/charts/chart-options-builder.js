@@ -1,3 +1,9 @@
+import {
+  formatChartCategory,
+  formatChartSeriesName,
+  formatChartValue
+} from "./chart-formatters.js";
+
 const COLORS = [
   "var(--color-chart-series-1)",
   "var(--color-chart-series-2)",
@@ -36,11 +42,32 @@ const DEFAULT_OPTIONS = {
 
 export function buildChartConfig({ kind = "bar", categories = [], series = [], options = {} } = {}) {
   const normalizedSeries = normalizeSeries(kind, series);
+  const firstSeriesId = series?.[0]?.id ?? series?.[0]?.name;
   const baseOptions = {
     ...DEFAULT_OPTIONS,
     chart: { ...DEFAULT_OPTIONS.chart, type: kind === "donut" ? "donut" : kind },
     xaxis: { ...DEFAULT_OPTIONS.xaxis, categories },
-    yaxis: { ...DEFAULT_OPTIONS.yaxis }
+    yaxis: {
+      ...DEFAULT_OPTIONS.yaxis,
+      labels: {
+        ...DEFAULT_OPTIONS.yaxis.labels,
+        formatter: (value) => formatChartValue(value, firstSeriesId)
+      }
+    },
+    tooltip: {
+      ...DEFAULT_OPTIONS.tooltip,
+      y: {
+        formatter: (value, { seriesIndex } = {}) => formatChartValue(
+          value,
+          series?.[seriesIndex]?.id ?? firstSeriesId
+        )
+      }
+    }
+  };
+
+  baseOptions.xaxis.labels = {
+    ...baseOptions.xaxis.labels,
+    formatter: (value) => formatChartCategory(value, kind)
   };
 
   if (kind === "donut") {
@@ -62,7 +89,7 @@ function normalizeSeries(kind, series) {
   }
 
   return (series ?? []).map((item) => ({
-    name: item.name ?? item.id ?? "Series",
+    name: formatChartSeriesName(item.name ?? item.id ?? "Series"),
     data: item.data ?? item.values ?? []
   }));
 }

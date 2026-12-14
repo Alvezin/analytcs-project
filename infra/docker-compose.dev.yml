@@ -22,6 +22,7 @@ services:
       dockerfile: infra/docker/Dockerfile.dev
     container_name: supply-chain-backend-dev
     working_dir: /workspace
+    entrypoint: ["/bin/sh", "/workspace/infra/docker/dev-entrypoint.sh"]
     command: npm run dev --workspace @supply-chain/backend
     environment:
       NODE_ENV: development
@@ -43,6 +44,7 @@ services:
       dockerfile: infra/docker/Dockerfile.dev
     container_name: supply-chain-frontend-dev
     working_dir: /workspace
+    entrypoint: ["/bin/sh", "/workspace/infra/docker/dev-entrypoint.sh"]
     command: npm run dev --workspace @supply-chain/frontend -- --host 0.0.0.0
     environment:
       NODE_ENV: development
